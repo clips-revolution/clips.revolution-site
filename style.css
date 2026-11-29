@@ -127,11 +127,89 @@ header {
 
 
 .nav-inner {
+  position: relative;
   width: 100%;
   padding: 1.25rem 1.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+/* Desktop-only minimal centered header navigation */
+.desktop-nav {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .desktop-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 1.85rem;
+    z-index: 2;
+  }
+
+  .desktop-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.56);
+    text-decoration: none;
+    transition: color 0.22s ease, transform 0.22s ease;
+    white-space: nowrap;
+  }
+
+  .desktop-nav-link svg {
+    flex-shrink: 0;
+    opacity: 0.72;
+    transition: opacity 0.22s ease, color 0.22s ease, filter 0.22s ease;
+  }
+
+  .desktop-nav-link::before {
+    content: "";
+    position: absolute;
+    inset: -6px -10px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.24) 0%, rgba(168, 85, 247, 0.06) 52%, transparent 76%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.25s ease;
+  }
+
+  .desktop-nav-link:hover {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .desktop-nav-link:hover svg {
+    opacity: 0.95;
+    color: #d8b4fe;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.5));
+  }
+
+  .desktop-nav-link.is-active {
+    color: #ffffff;
+  }
+
+  .desktop-nav-link.is-active svg {
+    opacity: 1;
+    color: #ffffff;
+    filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.55));
+  }
+
+  .desktop-nav-link.is-active::before {
+    opacity: 1;
+  }
 }
 
 .brand {

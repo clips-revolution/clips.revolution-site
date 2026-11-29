@@ -694,3 +694,37 @@ function closeWinDownloadModal() {
     initPrivateLessonsDialog();
   }
 })();
+
+/* ── Desktop Header Active Link Highlight ── */
+(function () {
+  const navLinks = Array.from(document.querySelectorAll('.desktop-nav-link'));
+  if (!navLinks.length) return;
+
+  function setActive(id) {
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const id = link.getAttribute('data-section');
+      if (id) setActive(id);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const sections = navLinks
+      .map((l) => document.getElementById(l.getAttribute('data-section')))
+      .filter(Boolean);
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((sec) => obs.observe(sec));
+  }
+})();
