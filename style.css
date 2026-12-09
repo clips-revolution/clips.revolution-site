@@ -406,7 +406,8 @@ header {
 .mobile-menu-logo img {
   width: 56px;
   height: 56px;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 /* Nav links */
