@@ -778,22 +778,45 @@
     const mobileMenu  = document.getElementById('mobile-menu');
     const mobileClose = document.getElementById('mobile-close');
     const backdrop    = document.getElementById('mobile-menu-backdrop');
+    let menuTouchStartY = 0;
 
+    function onMenuTouchStart(e) {
+      if (e.touches && e.touches.length === 1) menuTouchStartY = e.touches[0].clientY;
+    }
+    function onMenuTouchMove(e) {
+      if (!mobileMenu || !mobileMenu.classList.contains('open')) return;
+      if (!mobileMenu.contains(e.target)) { e.preventDefault(); return; }
+      const maxScroll = mobileMenu.scrollHeight - mobileMenu.clientHeight;
+      if (maxScroll <= 1) { e.preventDefault(); return; }
+      const currentY = e.touches && e.touches.length ? e.touches[0].clientY : menuTouchStartY;
+      const deltaY = currentY - menuTouchStartY;
+      menuTouchStartY = currentY;
+      const atTop = mobileMenu.scrollTop <= 0;
+      const atBottom = mobileMenu.scrollTop >= maxScroll - 1;
+      if ((atTop && deltaY > 0) || (atBottom && deltaY < 0)) e.preventDefault();
+    }
     function openMobileMenu() {
-      if (mobileMenu) mobileMenu.classList.add('open');
+      if (mobileMenu) { mobileMenu.scrollTop = 0; mobileMenu.classList.add('open'); }
       if (backdrop) backdrop.classList.add('open');
       if (hamburger) hamburger.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
+      document.addEventListener('touchstart', onMenuTouchStart, { passive: true });
+      document.addEventListener('touchmove', onMenuTouchMove, { passive: false });
     }
     function closeMobileMenu() {
       if (mobileMenu) mobileMenu.classList.remove('open');
       if (backdrop) backdrop.classList.remove('open');
       if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+      document.removeEventListener('touchstart', onMenuTouchStart);
+      document.removeEventListener('touchmove', onMenuTouchMove);
     }
     if (hamburger) hamburger.addEventListener('click', openMobileMenu);
     if (mobileClose) mobileClose.addEventListener('click', closeMobileMenu);
-    if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+    if (backdrop) {
+      backdrop.addEventListener('click', closeMobileMenu);
+      backdrop.addEventListener('wheel', e => {
+        if (mobileMenu && mobileMenu.classList.contains('open')) e.preventDefault();
+      }, { passive: false });
+    }
 
     /* Video Mute/Unmute Helper */
     function toggleMute(videoId, btn) {
