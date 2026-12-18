@@ -2092,10 +2092,11 @@ footer {
   background: #000;
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 8px;
-  padding: 10px 15px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   font-family: monospace;
   direction: ltr;
   margin-top: 10px;
@@ -2103,17 +2104,23 @@ footer {
 
 .mac-dl-code-box code {
   color: #4ade80;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .mac-dl-copy-btn {
   background: rgba(255,255,255,0.1);
   border: none;
   color: #fff;
-  padding: 5px 10px;
+  padding: 6px 10px;
   border-radius: 5px;
   font-size: 0.8rem;
   cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
   transition: background 0.2s;
 }
 

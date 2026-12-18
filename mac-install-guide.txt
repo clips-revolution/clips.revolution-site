@@ -4,9 +4,10 @@
 מערכת ההפעלה עשויה לחסום תוכנות עצמאיות ולהציג שגיאה שהקובץ "פגום" (Damaged).
 אם זה קרה לכם, בצעו את הפעולה הפשוטה הבאה:
 
-1. פתחו את ה-Terminal (מסוף) דרך החיפוש במק (Cmd + Space).
-2. העתיקו והדביקו את הפקודה לתוך ה-Terminal (כולל הרווח בסוף!):
-   xattr -cr 
-3. גררו את סמל התוכנה (clips.Draft) מתיקיית האפליקציות שלכם ישר לתוך ה-Terminal ולחצו Enter.
+1. פתחו את קובץ ההתקנה (DMG) וגררו את clips.Draft לתיקיית Applications.
+2. פתחו את ה-Terminal (מסוף) דרך החיפוש במק (Cmd + Space).
+3. העתיקו והדביקו את הפקודה הבאה לתוך ה-Terminal ולחצו Enter:
 
-* הפעולה מאשרת למק שלכם להפעיל את התוכנה כרגיל.
+xattr -cr /Applications/clips.Draft.app && codesign --force --deep --sign - /Applications/clips.Draft.app
+
+* הפעולה מסירה את דגל ה-Quarantine ומאשרת למק שלכם (כולל Apple Silicon M1-M5) להפעיל את התוכנה כרגיל, בלי לשנות את הגדרות האבטחה של macOS.

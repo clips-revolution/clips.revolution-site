@@ -547,10 +547,10 @@ function closeMacDownloadModal() {
   }
 }
 
-function copyMacDlCode() {
-  const code = 'xattr -cr '; // Note the space at the end
+function copyMacDlCode(triggerBtn) {
+  const code = 'xattr -cr /Applications/clips.Draft.app && codesign --force --deep --sign - /Applications/clips.Draft.app';
   navigator.clipboard.writeText(code).then(() => {
-    const btn = document.getElementById('mac-dl-copy-btn');
+    const btn = triggerBtn || document.getElementById('mac-dl-copy-btn');
     if (btn) {
       const originalText = btn.innerText;
       btn.innerText = 'הועתק!';
