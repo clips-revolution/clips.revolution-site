@@ -49,10 +49,10 @@
     'draft-mac-arm64': {
       key: 'draft-mac-arm64',
       product: 'clips.Draft',
-      version: '1.0.6',
+      version: '1.0.7',
       platform: 'mac-arm64',
       label: 'Mac (Apple Silicon)',
-      url: 'https://pub-6a9d4dd7cdb644789e0c86bf9251835f.r2.dev/clips.Draft-1.0.6-arm64.dmg',
+      url: 'https://pub-6a9d4dd7cdb644789e0c86bf9251835f.r2.dev/clips.Draft-1.0.7-arm64.dmg',
       modal: 'mac'
     }
   };
