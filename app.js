@@ -615,7 +615,7 @@ function closeWinDownloadModal() {
       const vidId = card.getAttribute('data-tiktok-id');
       if (!vidId) return;
       setTimeout(() => {
-        fetch('https://www.tikwm.com/api/?url=https://www.tiktok.com/@clipsrevolution1/video/' + vidId)
+        fetch('https://www.tikwm.com/api/?url=https://www.tiktok.com/@clips_revolution/video/' + vidId)
           .then(r => r.json())
           .then(res => {
             const d = res && res.data;
