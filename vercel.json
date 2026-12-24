@@ -27,6 +27,22 @@
     {
       "source": "/podcasts",
       "destination": "/podcasts.html"
+    },
+    {
+      "source": "/ai-commercials",
+      "destination": "/ai-commercials.html"
+    },
+    {
+      "source": "/brand-videos",
+      "destination": "/brand-videos.html"
+    },
+    {
+      "source": "/social-reels",
+      "destination": "/social-reels.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
     }
   ],
   "redirects": [

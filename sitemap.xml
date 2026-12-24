@@ -3,13 +3,37 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.clipsrevolution.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.clipsrevolution.com/search-thumbnail-v2.png</image:loc>
+      <image:loc>https://www.clipsrevolution.com/og-hero.jpg</image:loc>
       <image:title>clips.Revolution | סרטונים לעסקים</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.clipsrevolution.com/ai-commercials</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.clipsrevolution.com/brand-videos</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.clipsrevolution.com/social-reels</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.clipsrevolution.com/about</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.clipsrevolution.com/clips-gallery.html</loc>
