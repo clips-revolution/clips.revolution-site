@@ -67,5 +67,12 @@
       "destination": "https://github.com/clips-revolution/clips.revolution-site/releases/download/clips-gallery-0.70.0/clips.Gallery-0.70.0-mac-intel.zip",
       "permanent": false
     }
-  ]
+  ],
+  "schedules": {
+    "supabase-keep-alive": {
+      "schedule": "0 6 * * *",
+      "path": "/api/keep-alive",
+      "requestMethod": "GET"
+    }
+  }
 }
